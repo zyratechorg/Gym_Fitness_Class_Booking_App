@@ -339,9 +339,8 @@ section {
 /* Journey Timeline */
 .timeline-premium {
   position: relative;
-  border-left: 2px solid var(--primary-color);
   padding-left: 2rem;
-  margin-left: 1rem;
+  margin-left: 0.5rem;
 }
 
 .timeline-step {
@@ -349,23 +348,65 @@ section {
   margin-bottom: 2rem;
 }
 
+.timeline-step:last-child {
+  margin-bottom: 0;
+}
+
 .timeline-step::before {
   content: '';
   position: absolute;
-  left: -2.7rem;
-  top: 0.25rem;
+  left: 0;
+  top: 0.6rem;
   width: 1rem;
   height: 1rem;
   background-color: var(--bg-primary);
   border: 3px solid var(--primary-color);
   border-radius: 50%;
+  transform: translate(-50%, -50%);
   transition: all 0.3s ease;
+  z-index: 2;
 }
 
 .timeline-step:hover::before {
   background-color: var(--primary-color);
   box-shadow: 0 0 0 5px rgba(255, 45, 85, 0.2);
 }
+
+.timeline-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  bottom: -1.4rem;
+  width: 2px;
+  background-color: var(--primary-color);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* RTL Support for Journey Timeline */
+[dir="rtl"] .timeline-premium,
+body.rtl .timeline-premium {
+  padding-left: 0;
+  padding-right: 2rem;
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+[dir="rtl"] .timeline-step::before,
+body.rtl .timeline-step::before {
+  left: auto;
+  right: 0;
+  transform: translate(50%, -50%);
+}
+
+[dir="rtl"] .timeline-step:not(:last-child)::after,
+body.rtl .timeline-step:not(:last-child)::after {
+  left: auto;
+  right: 0;
+  transform: translateX(50%);
+}
+
 
 /* 4. CLASSES: Class Discovery Layout */
 .classes-hero {

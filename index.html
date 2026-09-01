@@ -13,6 +13,83 @@
         rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/premium.css" rel="stylesheet">
+    <style>
+        /* ── Home Hero: Proper Padding & Enhanced Attractiveness ── */
+        .home-hero {
+            padding: 9rem 0 5rem;
+        }
+
+        /* Give the text column generous left breathing room on desktop */
+        @media (min-width: 992px) {
+            .home-hero .hero-content {
+                padding-right: 2.5rem;
+            }
+        }
+
+        /* Glowing pill badge */
+        .home-hero .badge.bg-primary-subtle {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            box-shadow: 0 0 14px rgba(255, 45, 85, 0.25);
+            border: 1px solid rgba(255, 45, 85, 0.2);
+        }
+
+        /* Headline — tighten tracking, increase visual weight */
+        .home-hero h1.display-1 {
+            font-size: clamp(3rem, 6vw, 5.5rem) !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.04em !important;
+            line-height: 1.07 !important;
+        }
+
+        /* Animated underline accent on the primary-coloured span */
+        .home-hero h1 .text-primary {
+            position: relative;
+            display: inline-block;
+        }
+
+        .home-hero h1 .text-primary::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #FF2D55 0%, #FF6B81 100%);
+            animation: pulseUnderline 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseUnderline {
+            0%   { opacity: 0.6; transform: scaleX(0.92); transform-origin: left; }
+            100% { opacity: 1;   transform: scaleX(1);    transform-origin: left; }
+        }
+
+        /* Lead paragraph — slightly larger and better spaced */
+        .home-hero .lead {
+            font-size: 1.15rem !important;
+            line-height: 1.75 !important;
+            max-width: 480px;
+        }
+
+        @media (max-width: 991.98px) {
+            .home-hero .lead { max-width: 100%; }
+        }
+
+        /* CTA buttons — extra bottom gap from lead text */
+        .home-hero .hero-actions {
+            margin-top: 2.25rem;
+            gap: 1rem !important;
+        }
+
+        .home-hero .hero-actions .btn {
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+    </style>
 </head>
 
 <body>
